@@ -13,11 +13,10 @@ jobs:
       - name: Code download karo
         uses: actions/checkout@v4
 
-      - name: Node.js setup
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
-          cache: npm
+          node-version: 22
 
       - name: Packages install
         run: npm ci

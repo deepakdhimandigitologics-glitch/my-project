@@ -12,7 +12,7 @@ function App() {
 return(
   <>
     <button onClick={toggle}>{show? "Hide" : "Show"}</button>
-    {show && <p>Hello</p>}
+    {show && <p>Hello World</p>}
   </>
 )
 

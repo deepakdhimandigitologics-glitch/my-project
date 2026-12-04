@@ -1,11 +1,10 @@
-import { useState, useEffect } from 'react'
 import useToggle from './components/My-custom-hook';
 
 
 function App() {
  
 
-  const[show, toggle] = useTogle();
+  const[show, toggle] = useToggle();
   
 
 

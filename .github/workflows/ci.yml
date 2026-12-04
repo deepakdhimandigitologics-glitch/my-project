@@ -30,3 +30,6 @@ jobs:
 
       - name: Build check
         run: npm run build
+
+      - name: File Info
+        run: echo"Deployed"

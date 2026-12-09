@@ -1,20 +1,63 @@
-import useToggle from './components/My-custom-hook';
+import { useState } from 'react';
+import TodoForm from './components/TodoForm';
+import Todolist from './components/TodoList';
+import TodoFilter from './components/TodoFilter';
 
 
-function App() {
- 
+function App(){
 
-  const[show, toggle] = useToggle();
-  
+const sampleTodos = [
+  {id: 1, text:"Name 1", done: true},
+  {id: 2, text:"Name 2", done: false},
+  {id: 3, text:"Name 3", done: true},
+]
 
+  const [todos, setTodos] = useState(sampleTodos)
+  const [filter, setFilter] = useState("all")
+
+  function addTodo(text){
+    const newTodo = {id: Date.now(), text:text, done:false}
+    setTodos([...todos, newTodo])
+  }
+
+  function toggleTodo(id){
+    setTodos(todos.map((t) => (t.id === id ? {...t, done: !t.done} : t)))
+  }
+
+  function deleteTodo(id){
+    setTodos(todos.filter((d) => d.id !== id ));
+  }
+
+
+  const visibleTodos = todos.filter((t) => {
+    if(filter === "active") return !t.done;
+    if(filter === "completed") return t.done;
+    return true;
+  })
+
+  const remaining = todos.filter((t) => !t.done).length;
+
+  function clearCompleted() {
+    setTodos(todos.filter((t) => !t.done));
+  }
 
 return(
   <>
-    <button onClick={toggle}>{show? "Hide" : "Show"}</button>
-    {show && <p>Hello World</p>}
+    <div>
+        <h1>📝 My Todos</h1>
+
+        <p>📊 {todos.length} mein se {remaining} kaam baaki hain</p>
+        <button onClick={clearCompleted}>🧹 Clear Completed</button>
+        <TodoFilter filter={filter} onChange={setFilter}/>
+        <TodoForm onAdd={addTodo}/>
+        {
+          visibleTodos.length === 0 ? ( <p>🎉 Yahan kuch nahi hai!</p> ) : (
+            <Todolist todos={visibleTodos} onToggle={toggleTodo} onDelete={deleteTodo} />
+          )
+        }
+    </div>  
   </>
 )
-
-
 }
+
 export default App

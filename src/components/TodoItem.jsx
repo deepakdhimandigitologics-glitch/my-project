@@ -1,13 +1,47 @@
-export default function Todoitem({todo, onToggle, onDelete }){
-    return(
-        <>
+import { useEffect, useState } from "react"
 
+export default function Todoitem({todo, onToggle, onDelete, onEdit}){
 
-            <li>
-                <input type="checkbox" checked={todo.done}  onChange={() => onToggle(todo.id)}/>
-                <span style={{ textDecoration: todo.done ? "line-through" : "none"}}>{todo.text}</span>
-                <button type="submit" onClick={() => onDelete(todo.id)}>❌</button>
-            </li>
-        </>
-    )
+    const [itEditing, setItEditing] = useState(false)
+    const [editText, setEditText] = useState(todo.text)
+
+    function handleSave (){
+        if(editText.trim === "") return
+        onEdit(todo.id, editText.trim())
+        setItEditing(false)
+    }
+
+    function handleCancel(){
+        setEditText(todo.text);
+        setItEditing(false)
+    }
+
+      if (itEditing) {
+        return (
+        <li>
+            <input value={editText} onChange={(e) => setEditText(e.target.value)}  
+            onKeyDown={(e) => {
+                if (e.key === "Enter") handleSave();
+                if (e.key === "Escape") handleCancel();
+            }}/>
+            <button onClick={handleSave}>💾 Save</button>
+            <button onClick={handleCancel}>✖ Cancel</button>
+        </li>
+        );
+    }
+
+     return (
+    <li>
+      <input
+        type="checkbox"
+        checked={todo.done}
+        onChange={() => onToggle(todo.id)}
+      />
+      <span style={{ textDecoration: todo.done ? "line-through" : "none" }}>
+        {todo.text}
+      </span>
+      <button onClick={() => setItEditing(true)}>✏️</button>
+      <button onClick={() => onDelete(todo.id)}>❌</button>
+    </li>
+  );
 }

@@ -3,6 +3,7 @@ import TodoForm from './components/TodoForm';
 import Todolist from './components/TodoList';
 import TodoFilter from './components/TodoFilter';
 import useLocalStorage from './hook/useLocalStorage';
+import StopWatch from './components/StopWatch';
 
 
 function App(){
@@ -66,6 +67,9 @@ return(
             <Todolist todos={visibleTodos} onToggle={toggleTodo} onDelete={deleteTodo} onEdit={editTodo}/>
           )
         }
+
+
+        <StopWatch/>
     </div>  
   </>
 )

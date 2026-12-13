@@ -1,12 +1,20 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, useRef } from "react"
 
 export default function Todoitem({todo, onToggle, onDelete, onEdit}){
 
     const [itEditing, setItEditing] = useState(false)
     const [editText, setEditText] = useState(todo.text)
+    const inputRef = useRef(null)
+
+    useEffect(() => {
+      if(itEditing){
+        inputRef.current.focus();
+        inputRef.current.select()
+      }
+    },[itEditing])
 
     function handleSave (){
-        if(editText.trim === "") return
+        if(editText.trim() === "") return
         onEdit(todo.id, editText.trim())
         setItEditing(false)
     }
@@ -19,7 +27,7 @@ export default function Todoitem({todo, onToggle, onDelete, onEdit}){
       if (itEditing) {
         return (
         <li>
-            <input value={editText} onChange={(e) => setEditText(e.target.value)}  
+            <input ref={inputRef} value={editText} onChange={(e) => setEditText(e.target.value)}  
             onKeyDown={(e) => {
                 if (e.key === "Enter") handleSave();
                 if (e.key === "Escape") handleCancel();

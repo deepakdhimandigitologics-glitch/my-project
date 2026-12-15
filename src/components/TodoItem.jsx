@@ -1,6 +1,6 @@
-import { useEffect, useState, useRef } from "react"
+import { memo, useEffect, useState, useRef } from "react"
 
-export default function Todoitem({todo, onToggle, onDelete, onEdit}){
+function Todoitem({todo, onToggle, onDelete, onEdit}){
 
     const [itEditing, setItEditing] = useState(false)
     const [editText, setEditText] = useState(todo.text)
@@ -37,7 +37,7 @@ export default function Todoitem({todo, onToggle, onDelete, onEdit}){
         </li>
         );
     }
-
+console.log("🔄 render:", todo.text);
      return (
     <li>
       <input
@@ -53,3 +53,5 @@ export default function Todoitem({todo, onToggle, onDelete, onEdit}){
     </li>
   );
 }
+
+export default memo(Todoitem)
